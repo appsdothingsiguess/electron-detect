@@ -33,7 +33,7 @@ def _print_result(result: DetectionResult) -> None:
             print(f"  - {error}")
 
 
-def _handle_path_mode(target: str) -> int:
+def _handle_path_mode(target: str, scan_exe_strings: bool) -> int:
     logger = get_logger()
     logger.info("Mode: path, target=%s", target)
 
@@ -49,7 +49,7 @@ def _handle_path_mode(target: str) -> int:
         return 2
 
     try:
-        result = detect_electron(normalized)
+        result = detect_electron(normalized, scan_exe_strings=scan_exe_strings)
     except Exception as exc:  # defensive: catch any unexpected error
         logger.exception("Unexpected error during detection for path %s", normalized)
         print(f"Fatal error during detection: {exc}", file=sys.stderr)
@@ -60,7 +60,11 @@ def _handle_path_mode(target: str) -> int:
     return 0
 
 
-def _handle_process_mode(max_processes: int = 100, include_children: bool = False) -> int:
+def _handle_process_mode(
+    max_processes: int = 100,
+    include_children: bool = False,
+    scan_exe_strings: bool = False,
+) -> int:
     logger = get_logger()
     logger.info("Mode: process")
 
@@ -103,7 +107,7 @@ def _handle_process_mode(max_processes: int = 100, include_children: bool = Fals
     logger.info("Selected process executable: %s", exe_path)
 
     try:
-        result = detect_electron(exe_path)
+        result = detect_electron(exe_path, scan_exe_strings=scan_exe_strings)
     except Exception as exc:  # defensive: catch any unexpected error
         logger.exception("Unexpected error during detection for process executable %s", exe_path)
         print(f"Fatal error during detection: {exc}", file=sys.stderr)
@@ -139,6 +143,12 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         action="store_true",
         help="Include child processes (by default, child processes with the same name as their parent are hidden).",
     )
+    parser.add_argument(
+        "--scan-exe-strings",
+        action="store_true",
+        help="Additionally perform a limited string scan on the executable file for known Electron markers "
+        "(weak heuristic, only affects indicators).",
+    )
     return parser.parse_args(argv)
 
 
@@ -148,11 +158,12 @@ def main(argv: Optional[list[str]] = None) -> int:
         args = parse_args(argv)
 
         if args.mode == "path":
-            return _handle_path_mode(args.target or "")
+            return _handle_path_mode(args.target or "", scan_exe_strings=args.scan_exe_strings)
         if args.mode == "process":
             return _handle_process_mode(
                 max_processes=args.max_processes,
                 include_children=args.include_children,
+                scan_exe_strings=args.scan_exe_strings,
             )
 
         # This should not happen because argparse restricts choices.

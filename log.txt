@@ -68,3 +68,10 @@
 2025-11-28 22:36:24 [INFO] detector - Starting Electron detection for path: C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe
 2025-11-28 22:36:25 [INFO] detector - Electron detection completed for C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe: is_electron=False, indicators_count=4, errors_count=0
 2025-11-28 22:36:25 [INFO] electron_detector - Detection completed for process executable C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe, is_electron=False
+2025-11-28 22:41:41 [INFO] electron_detector - Mode: process
+2025-11-28 22:41:43 [INFO] process_utils - Listed 1 processes with executable paths (filter='claude', include_children=False).
+2025-11-28 22:41:45 [INFO] process_utils - User selected process PID 20084 (claude.exe) with executable C:\Users\John\AppData\Local\AnthropicClaude\app-1.0.1307\claude.exe
+2025-11-28 22:41:45 [INFO] electron_detector - Selected process executable: C:\Users\John\AppData\Local\AnthropicClaude\app-1.0.1307\claude.exe
+2025-11-28 22:41:45 [INFO] detector - Starting Electron detection for path: C:\Users\John\AppData\Local\AnthropicClaude\app-1.0.1307\claude.exe
+2025-11-28 22:41:45 [INFO] detector - Electron detection completed for C:\Users\John\AppData\Local\AnthropicClaude\app-1.0.1307\claude.exe: is_electron=True, indicators_count=6, errors_count=0
+2025-11-28 22:41:45 [INFO] electron_detector - Detection completed for process executable C:\Users\John\AppData\Local\AnthropicClaude\app-1.0.1307\claude.exe, is_electron=True

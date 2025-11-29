@@ -56,7 +56,61 @@ def _inspect_package_json(package_json_path: str, indicators: List[str], errors:
     return electron_found
 
 
-def detect_electron(target_path: str) -> DetectionResult:
+def _scan_executable_for_strings(
+    exe_path: str,
+    indicators: List[str],
+    errors: List[str],
+) -> None:
+    """
+    Perform a limited string scan on the executable file for known Electron markers.
+
+    This is a weak heuristic and does NOT, by itself, decide that an app is Electron.
+    Findings are added to indicators only.
+    """
+    max_bytes = 50 * 1024 * 1024  # read at most 50 MB for safety
+    markers = [
+        b"app.asar",
+        b"electron.asar",
+        b"ELECTRON_RUN_AS_NODE",
+        b"__ELECTRON__",
+    ]
+
+    try:
+        size = os.path.getsize(exe_path)
+    except OSError as exc:
+        msg = f"Could not get size of executable '{exe_path}': {exc}"
+        errors.append(msg)
+        logger.warning(msg)
+        return
+
+    try:
+        with open(exe_path, "rb") as f:
+            data = f.read(max_bytes)
+    except OSError as exc:
+        msg = f"Could not read executable '{exe_path}' for string scan: {exc}"
+        errors.append(msg)
+        logger.warning(msg)
+        return
+
+    if size > max_bytes:
+        indicators.append(
+            f"Executable string scan limited to first {max_bytes} bytes "
+            f"of {size} bytes (weak heuristic)."
+        )
+
+    for marker in markers:
+        if marker in data:
+            try:
+                marker_str = marker.decode("ascii", errors="ignore")
+            except Exception:
+                marker_str = repr(marker)
+            indicators.append(
+                f"Executable contains marker string '{marker_str}' "
+                "(weak Electron indicator from EXE scan)."
+            )
+
+
+def detect_electron(target_path: str, scan_exe_strings: bool = False) -> DetectionResult:
     """
     Detect whether the application at the given path is likely an Electron app.
 
@@ -85,6 +139,10 @@ def detect_electron(target_path: str) -> DetectionResult:
         raise ValueError(msg)
 
     indicators.append(f"Base directory for inspection: {base_dir}")
+
+    # Optional weak heuristic: scan the executable itself for known strings.
+    if scan_exe_strings and os.path.isfile(normalized):
+        _scan_executable_for_strings(normalized, indicators, errors)
 
     resources_candidates = [
         os.path.join(base_dir, "resources"),
