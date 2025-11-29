@@ -1,0 +1,70 @@
+2025-11-28 22:31:16 [INFO] electron_detector - Mode: process
+2025-11-28 22:31:16 [INFO] process_utils - Listed 100 processes with executable paths.
+2025-11-28 22:31:29 [WARNING] process_utils - Invalid selection (not a number): Claude
+2025-11-28 22:31:29 [INFO] electron_detector - No process selected or selection aborted by user.
+2025-11-28 22:32:51 [INFO] electron_detector - Mode: process
+2025-11-28 22:32:51 [INFO] process_utils - Listed 100 processes with executable paths.
+2025-11-28 22:32:52 [INFO] process_utils - User selected process PID 800 (Cursor.exe) with executable C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe
+2025-11-28 22:32:52 [INFO] electron_detector - Selected process executable: C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe
+2025-11-28 22:32:52 [INFO] detector - Starting Electron detection for path: C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe
+2025-11-28 22:32:53 [INFO] detector - Electron detection completed for C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe: is_electron=False, indicators_count=4, errors_count=0
+2025-11-28 22:32:53 [INFO] electron_detector - Detection completed for process executable C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe, is_electron=False
+2025-11-28 22:33:17 [INFO] electron_detector - Mode: process
+2025-11-28 22:33:19 [INFO] process_utils - Listed 8 processes with executable paths (filter='Claude').
+2025-11-28 22:33:25 [INFO] process_utils - User selected process PID 7436 (claude.exe) with executable C:\Users\John\AppData\Local\AnthropicClaude\app-1.0.1307\claude.exe
+2025-11-28 22:33:25 [INFO] electron_detector - Selected process executable: C:\Users\John\AppData\Local\AnthropicClaude\app-1.0.1307\claude.exe
+2025-11-28 22:33:25 [INFO] detector - Starting Electron detection for path: C:\Users\John\AppData\Local\AnthropicClaude\app-1.0.1307\claude.exe
+2025-11-28 22:33:25 [INFO] detector - Electron detection completed for C:\Users\John\AppData\Local\AnthropicClaude\app-1.0.1307\claude.exe: is_electron=True, indicators_count=4, errors_count=0
+2025-11-28 22:33:25 [INFO] electron_detector - Detection completed for process executable C:\Users\John\AppData\Local\AnthropicClaude\app-1.0.1307\claude.exe, is_electron=True
+2025-11-28 22:33:32 [INFO] electron_detector - Mode: process
+2025-11-28 22:33:34 [INFO] process_utils - Listed 36 processes with executable paths (filter='Chrome').
+2025-11-28 22:33:35 [INFO] process_utils - User selected process PID 172 (chrome.exe) with executable C:\Program Files\Google\Chrome\Application\chrome.exe
+2025-11-28 22:33:35 [INFO] electron_detector - Selected process executable: C:\Program Files\Google\Chrome\Application\chrome.exe
+2025-11-28 22:33:35 [INFO] detector - Starting Electron detection for path: C:\Program Files\Google\Chrome\Application\chrome.exe
+2025-11-28 22:33:35 [INFO] detector - Electron detection completed for C:\Program Files\Google\Chrome\Application\chrome.exe: is_electron=False, indicators_count=1, errors_count=0
+2025-11-28 22:33:35 [INFO] electron_detector - Detection completed for process executable C:\Program Files\Google\Chrome\Application\chrome.exe, is_electron=False
+2025-11-28 22:34:24 [INFO] electron_detector - Mode: process
+2025-11-28 22:34:27 [INFO] process_utils - Listed 38 processes with executable paths (filter='chrome').
+2025-11-28 22:34:28 [INFO] process_utils - User selected process PID 172 (chrome.exe) with executable C:\Program Files\Google\Chrome\Application\chrome.exe
+2025-11-28 22:34:28 [INFO] electron_detector - Selected process executable: C:\Program Files\Google\Chrome\Application\chrome.exe
+2025-11-28 22:34:28 [INFO] detector - Starting Electron detection for path: C:\Program Files\Google\Chrome\Application\chrome.exe
+2025-11-28 22:34:28 [INFO] detector - Electron detection completed for C:\Program Files\Google\Chrome\Application\chrome.exe: is_electron=False, indicators_count=1, errors_count=0
+2025-11-28 22:34:28 [INFO] electron_detector - Detection completed for process executable C:\Program Files\Google\Chrome\Application\chrome.exe, is_electron=False
+2025-11-28 22:35:26 [INFO] electron_detector - Mode: process
+2025-11-28 22:35:29 [INFO] process_utils - Listed 1 processes with executable paths (filter='chrome', include_children=False).
+2025-11-28 22:35:35 [INFO] process_utils - User selected process PID 6500 (chrome.exe) with executable C:\Program Files\Google\Chrome\Application\chrome.exe
+2025-11-28 22:35:35 [INFO] electron_detector - Selected process executable: C:\Program Files\Google\Chrome\Application\chrome.exe
+2025-11-28 22:35:35 [INFO] detector - Starting Electron detection for path: C:\Program Files\Google\Chrome\Application\chrome.exe
+2025-11-28 22:35:35 [INFO] detector - Electron detection completed for C:\Program Files\Google\Chrome\Application\chrome.exe: is_electron=False, indicators_count=1, errors_count=0
+2025-11-28 22:35:35 [INFO] electron_detector - Detection completed for process executable C:\Program Files\Google\Chrome\Application\chrome.exe, is_electron=False
+2025-11-28 22:35:38 [INFO] electron_detector - Mode: process
+2025-11-28 22:35:46 [INFO] process_utils - Listed 0 processes with executable paths (filter='obsedian', include_children=False).
+2025-11-28 22:35:46 [WARNING] electron_detector - No processes available for selection after applying filter.
+2025-11-28 22:35:55 [INFO] electron_detector - Mode: process
+2025-11-28 22:35:58 [INFO] process_utils - Listed 1 processes with executable paths (filter='obsidian', include_children=False).
+2025-11-28 22:35:58 [INFO] process_utils - User selected process PID 12984 (Obsidian.exe) with executable C:\Users\John\AppData\Local\Programs\Obsidian\Obsidian.exe
+2025-11-28 22:35:58 [INFO] electron_detector - Selected process executable: C:\Users\John\AppData\Local\Programs\Obsidian\Obsidian.exe
+2025-11-28 22:35:58 [INFO] detector - Starting Electron detection for path: C:\Users\John\AppData\Local\Programs\Obsidian\Obsidian.exe
+2025-11-28 22:35:58 [INFO] detector - Electron detection completed for C:\Users\John\AppData\Local\Programs\Obsidian\Obsidian.exe: is_electron=True, indicators_count=5, errors_count=0
+2025-11-28 22:35:58 [INFO] electron_detector - Detection completed for process executable C:\Users\John\AppData\Local\Programs\Obsidian\Obsidian.exe, is_electron=True
+2025-11-28 22:36:07 [INFO] electron_detector - Mode: process
+2025-11-28 22:36:09 [INFO] process_utils - Listed 1 processes with executable paths (filter='whatsapp', include_children=False).
+2025-11-28 22:36:10 [INFO] process_utils - User selected process PID 2444 (WhatsApp.exe) with executable C:\Program Files\WindowsApps\5319275A.WhatsAppDesktop_2.2546.3.0_x64__cv1g1gvanyjgm\WhatsApp.exe
+2025-11-28 22:36:10 [INFO] electron_detector - Selected process executable: C:\Program Files\WindowsApps\5319275A.WhatsAppDesktop_2.2546.3.0_x64__cv1g1gvanyjgm\WhatsApp.exe
+2025-11-28 22:36:10 [INFO] detector - Starting Electron detection for path: C:\Program Files\WindowsApps\5319275A.WhatsAppDesktop_2.2546.3.0_x64__cv1g1gvanyjgm\WhatsApp.exe
+2025-11-28 22:36:10 [INFO] detector - Electron detection completed for C:\Program Files\WindowsApps\5319275A.WhatsAppDesktop_2.2546.3.0_x64__cv1g1gvanyjgm\WhatsApp.exe: is_electron=False, indicators_count=1, errors_count=0
+2025-11-28 22:36:10 [INFO] electron_detector - Detection completed for process executable C:\Program Files\WindowsApps\5319275A.WhatsAppDesktop_2.2546.3.0_x64__cv1g1gvanyjgm\WhatsApp.exe, is_electron=False
+2025-11-28 22:36:12 [INFO] electron_detector - Mode: process
+2025-11-28 22:36:17 [INFO] process_utils - Listed 3 processes with executable paths (filter='steam', include_children=False).
+2025-11-28 22:36:20 [INFO] process_utils - User selected process PID 21224 (steam.exe) with executable C:\Program Files (x86)\Steam\steam.exe
+2025-11-28 22:36:20 [INFO] electron_detector - Selected process executable: C:\Program Files (x86)\Steam\steam.exe
+2025-11-28 22:36:20 [INFO] detector - Starting Electron detection for path: C:\Program Files (x86)\Steam\steam.exe
+2025-11-28 22:36:20 [INFO] detector - Electron detection completed for C:\Program Files (x86)\Steam\steam.exe: is_electron=False, indicators_count=1, errors_count=0
+2025-11-28 22:36:20 [INFO] electron_detector - Detection completed for process executable C:\Program Files (x86)\Steam\steam.exe, is_electron=False
+2025-11-28 22:36:22 [INFO] electron_detector - Mode: process
+2025-11-28 22:36:24 [INFO] process_utils - Listed 1 processes with executable paths (filter='cursor', include_children=False).
+2025-11-28 22:36:24 [INFO] process_utils - User selected process PID 26904 (Cursor.exe) with executable C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe
+2025-11-28 22:36:24 [INFO] electron_detector - Selected process executable: C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe
+2025-11-28 22:36:24 [INFO] detector - Starting Electron detection for path: C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe
+2025-11-28 22:36:25 [INFO] detector - Electron detection completed for C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe: is_electron=False, indicators_count=4, errors_count=0
+2025-11-28 22:36:25 [INFO] electron_detector - Detection completed for process executable C:\Users\John\AppData\Local\Programs\cursor\Cursor.exe, is_electron=False
